@@ -105,8 +105,13 @@ test("Confirms Pluralsight link opens in a new tab", async ({
 }) => {
   await page.goto(websiteURL);
 
-  const link = page.locator('[data-testid="pluralsight-link"]');
-  await expect(link).toBeVisible();
+  // const link = page.locator('[data-testid="pluralsight-link"]');
+  // await expect(link).toBeVisible();
+  // await page.pause();
+
+  const link = page.getByRole("link", {
+    name: /featured on pluralsight/i
+  });
 
   await expect(link).toHaveAttribute("href", /pluralsight\.com/);
 
@@ -115,6 +120,7 @@ test("Confirms Pluralsight link opens in a new tab", async ({
     context.waitForEvent("page"),
     link.click(),
   ]);
+
   await popup.waitForLoadState("domcontentloaded");
   expect(popup.url()).toContain("pluralsight.com");
 
